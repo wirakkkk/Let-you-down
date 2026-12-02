@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id"><head><wira charset="utf-8"><title>let you down</title>
+<wira name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0E14;--fg:#abb2bf;--cur:#FFAE42}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;margin:-960px 0 0 -540px;background:var(--bg);overflow:hidden;font-family:'JetBrains Mono','Cascadia Code',Consolas,Menlo,monospace;color:var(--fg);font-weight:800}
+#cam{position:absolute;inset:0}
+#world{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;will-change:transform}
+.abs{position:absolute}
+#tabbar{left:0;top:70px;width:1080px;height:90px;background:#0e121a;border-bottom:1px solid #1c2230}
+#tab{left:0;top:0;width:400px;height:90px;background:var(--bg);border-top:3px solid #61afef;box-sizing:border-box;display:flex;align-items:center;gap:16px;padding-left:28px;font-size:32px;color:#d7dae0;font-weight:800}
+#tab b{font-weight:800;color:#3d8fd9;font-size:28px}
+#crumb{left:28px;top:182px;font-size:26px;color:#5c6370;font-weight:800}
+#code{left:0;top:250px;width:1080px}
+.ln{height:var(--lh,68px);line-height:var(--lh,68px);font-size:var(--fs,34px);white-space:pre;color:var(--fg);font-weight:800;letter-spacing:.2px;-webkit-text-stroke:.3px currentColor}
+.num{display:inline-block;width:80px;margin-right:40px;text-align:right;color:#4b5263;font-weight:800}
+.ln.on .num{color:#c8ccd4}
+#hl{left:0;top:250px;width:1080px;height:68px;box-sizing:border-box;background:rgba(255,255,255,.03);border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.k{color:#c678dd}.s{color:#98c379}.t{color:#e5c07b}.n{color:#d19a66}.f{color:#61afef}.p{color:#e06c75}
+.cur{display:inline-block;width:0;height:0;position:relative}
+.cur::after{content:'';position:absolute;left:0;top:-30px;width:5px;height:42px;background:var(--cur);box-shadow:0 0 10px 2px #FFAE42,0 0 30px 9px rgba(255,174,66,.5)}
+#bloom{width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;background:radial-gradient(circle,rgba(255,174,66,.34) 0%,rgba(255,174,66,.12) 38%,transparent 68%);mix-blend-mode:screen;pointer-events:none}
+#pop{width:540px;background:#1b212c;border:1px solid #2c3445;box-shadow:0 18px 50px rgba(0,0,0,.6);opacity:0;transition:opacity .12s;font-weight:800}
+#pop div{height:56px;line-height:56px;font-size:28px;padding-left:18px;color:#abb2bf;display:flex;gap:16px}
+#pop div i{font-style:normal;color:#61afef;width:34px}
+#pop div em{font-style:normal;margin-left:auto;margin-right:18px;color:#5c6370;font-size:24px}
+#pop div.sel{background:#2a3350;color:#e6e9ef}
+#term{left:0;top:1380px;width:1080px;height:476px;background:#0d1017;border-top:1px solid #1c2230}
+#termtab{left:44px;top:1398px;font-size:22px;color:#d7dae0;padding-bottom:10px;border-bottom:2px solid #61afef;font-weight:800}
+.tl{left:60px;font-size:34px;height:68px;line-height:68px;white-space:pre;color:#d7dae0;font-weight:800;-webkit-text-stroke:.3px #d7dae0}
+.err{color:#ff6b4a}.dim{color:#a8664a}
+#out1.flash{animation:fl .5s}
+@keyframes fl{0%{text-shadow:0 0 28px #ff6b4a;opacity:.4}100%{text-shadow:0 0 0 transparent;opacity:1}}
+#status{left:0;top:1856px;width:1080px;height:64px;background:#14181f;border-top:1px solid #1c2230;font-size:22px;color:#7f8796;line-height:64px;font-weight:800}
+#status span{position:absolute}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.7) 100%)}
+#fade{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+/* GARIS BATAS */
+#guides{left:0;top:250px;width:1080px;height:1130px;pointer-events:none}
+.vline{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.09)}
+</style></head><body>
+<div id="stage"><div id="cam"><div id="world">
+  <div id="tabbar" class="abs"><div id="tab" class="abs"><b>TS</b>letdown.ts</div></div>
+  <div id="crumb" class="abs">src › letdown.ts › run</div>
+  <div id="guides" class="abs"><div class="vline" style="left:158px"></div><div class="vline" style="left:196px"></div><div class="vline" style="left:234px"></div></div>
+  <div id="hl" class="abs"></div>
+  <div id="code" class="abs"></div>
+  <div id="bloom" class="abs"></div>
+  <div id="pop" class="abs"></div>
+  <div id="term" class="abs"></div>
+  <div id="termtab" class="abs">TERMINAL</div>
+  <div id="tl0" class="tl abs" style="top:1490px"></div>
+  <div id="out1" class="tl abs err" style="top:1558px;display:none">✗ Error: job failed</div>
+  <div id="out2" class="tl abs dim" style="top:1626px;display:none">    at run (letdown.ts:11:34)</div>
+  <div id="status" class="abs"><span style="left:28px">⎇ main   ✓ 0  ⚠ 0</span><span id="pos" style="right:28px">Ln 1, Col 1   UTF-8   TypeScript</span></div>
+</div></div>
+<div id="vig"></div><div id="fade"></div></div>
+
+<script>
+//
+const FILE_NAME='letyoudown.ts';            // nama tab file
+const FUNC_NAME='letyoudown';               // untuk breadcrumb
+const RUN_CMD='bun run letyoudown.ts';      // perintah di terminal
+const ERR_TEXT='✗ Error: Oh, I let you down';    // output merah terminal
+const ERR_STACK='    at letdown (letdown.ts:11:34)';
+
+// 
+const CODE=String.raw`const mood = "But I guess";
+  letdown.check("I'm a letdown, but it's cool, I checked out");
+    const friends = await ask();
+  friends.say("Oh, you wanna be friends now?");
+    const face = fake.§show();
+      face.put("Okay, let's put my fake face on and pretend now");
+  const talk = sit.around();
+    talk.say("Sit around and talk about the good times that didn't even happen");
+  if (laughing) say("I mean, why are you laughing?");
+    const joke = missed.find();
+  joke.say("Must have missed that joke, let me see if I can find a reaction");
+    const happy = at.least();
+  happy.check("No, but at least you're happy");
+    if (edge) feel.on("Feels like we're on the edge right now");
+  const proud = wish.say();
+    proud.check("I wish that I could say I'm proud");
+  const sorry = let.down();
+    sorry.say("I'm sorry that I let you down");
+throw new Error("Oh, I let you down");`;
+const POPUP_ITEMS=[['show','() => void'],['face','string'],['fake','boolean'],['put','() => void']];
+
+// Timing 
+const TIMING=[[0,1.25],[1.25,2.5],[2.5,3.75],[3.75,5.5],[5.5,7],[7,8.5],[8.5,10],[10,11.5],[11,13],[13,14.5],[14.5,16],[16,17.5],[17.5,19],[19,20.5],[20.5,22],[22,23.5],[23.5,25],[25,26],[26,27]];
+const AUTO_SECONDS=27;
+const STANZA_LINES=[0,2,7];              // indeks baris zoom-out 350ms > zoom-in lagi
+const ZOOM=[1.6,1.7,1.65,1.75,1.6,1.8,1.7,1.65,1.75,1.6,1.8,1.7,1.6,1.7,1.65,1.75,1.6,1.8,1.7];   // zoom per baris
+const CUTS=[2.53,5.49,10.56,12.63,13.71,15.96,18.78,19.74,20.40,20.69,21.98,24.85]; // detik kamera 
+
+//
+const LINES=[];let POPUP_LINE=-1,POPUP_AT=0;
+CODE.replace(/\r/g,'').split('\n').forEach((l,j)=>{const k=l.indexOf('§');if(k>=0){POPUP_LINE=j;POPUP_AT=k;l=l.replace('§','');}LINES.push(l);});
+while(LINES.length>1&&!LINES[LINES.length-1].trim())LINES.pop();
+let TIM=TIMING;
+if(!TIM||TIM.length!==LINES.length){if(TIM&&TIM.length)console.warn('Jumlah TIMING ('+TIM.length+') ≠ jumlah baris ('+LINES.length+'): memakai timing otomatis.');
+ const w=LINES.map(l=>l.length+10),sum=w.reduce((a,b)=>a+b,0);let acc=0;TIM=w.map(x=>{const a=acc;acc+=AUTO_SECONDS*x/sum;return [a,acc];});}
+const CODE_END=TIM[TIM.length-1][1];
+const STANZA_STARTS=STANZA_LINES.filter(i=>TIM[i]).map(i=>TIM[i][0]);
+const CMD=RUN_CMD,TYPE_AT=CODE_END+.4,TYPE_DUR=1.4,ERR_AT=CODE_END+2.1,PULL_AT=CODE_END+2.7,FADE_AT=CODE_END+3.5,END=CODE_END+4;
+const $=id=>document.getElementById(id);
+const stage=$('stage'),cam=$('cam'),world=$('world'),codeEl=$('code'),hlEl=$('hl'),bloom=$('bloom'),pop=$('pop'),tl0=$('tl0'),out1=$('out1'),out2=$('out2'),fade=$('fade'),pos=$('pos');
+const GUT=120,TOP=250;let LH=68,FS=32,CWC=19.2,CWT=19.2,RATIO=.6;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const sp=(c,s)=>'<span class="'+c+'">'+esc(s)+'</span>';
+function hl(s){let o='',m;const re=/("[^"]*"?)|\b(async|function|const|await|if|else|throw|new)\b|\b(Error)\b|\b(\d+)\b|\.([A-Za-z_]\w*)(?=\()|\b([A-Za-z_]\w*)(?=\()|\.([A-Za-z_]\w*)|([\s\S])/g;
+while((m=re.exec(s))){if(m[1])o+=sp('s',m[1]);else if(m[2])o+=sp('k',m[2]);else if(m[3])o+=sp('t',m[3]);else if(m[4])o+=sp('n',m[4]);else if(m[5])o+='.'+sp('f',m[5]);else if(m[6])o+=sp('f',m[6]);else if(m[7])o+='.'+sp('p',m[7]);else o+=esc(m[8]);}return o;}
+
+codeEl.innerHTML=LINES.map((_,j)=>'<div class="ln" id="l'+j+'"><span class="num">'+(j+1)+'</span></div>').join('');
+const lineEls=LINES.map((_,j)=>$('l'+j)),cache=LINES.map(()=>null);
+$('tab').innerHTML='<b>TS</b>'+esc(FILE_NAME);$('crumb').textContent='src › '+FILE_NAME+' › '+FUNC_NAME;out1.textContent=ERR_TEXT;out2.textContent=ERR_STACK;
+pop.innerHTML=POPUP_ITEMS.map((it,i)=>'<div'+(i?'':' class="sel"')+'><i>◇</i>'+esc(it[0])+'<em>'+esc(it[1]||'')+'</em></div>').join('');
+
+function fit(){const k=Math.min(innerWidth/1080,innerHeight/1920);stage.style.transform='scale('+k+')';}
+addEventListener('resize',fit);fit();
+function layout(){LH=Math.min(68,Math.floor(1090/Math.max(LINES.length,1)));const mx=Math.max(1,...LINES.map(l=>l.length));FS=Math.max(18,Math.min(32,Math.floor(930/(mx*RATIO))));CWC=RATIO*FS;CWT=RATIO*32;codeEl.style.setProperty('--lh',LH+'px');codeEl.style.setProperty('--fs',FS+'px');hlEl.style.height=LH+'px';}
+layout();
+document.fonts.ready.then(()=>{const m=document.createElement('span');m.style.cssText='position:absolute;visibility:hidden;font-size:100px;white-space:pre;font-family:'+getComputedStyle(stage).fontFamily;m.textContent='M'.repeat(100);document.body.appendChild(m);RATIO=m.offsetWidth/10000;m.remove();layout();});
+
+function countOf(j,t){const [a,b]=TIM[j],L=LINES[j].length;let u=clamp((t-a)/((b-a)*.85),0,1);if(u>=1)return L;
+ if(j===POPUP_LINE){const A=.4,P=.25;if(u<A)return Math.floor(POPUP_AT*u/A);if(u<A+P)return POPUP_AT;return Math.floor(POPUP_AT+(L-POPUP_AT)*(u-A-P)/(1-A-P));}
+ return Math.floor(u*L);}
+
+// camera state
+let S,t0,whooshed;
+function reset(){S={s:1,cx:540,cy:960,fx:540,fy:960,r:0,rx:0,ry:0};t0=performance.now();whooshed=false;out1.style.display=out2.style.display='none';out1.classList.remove('flash');cache.fill(null);fade.style.opacity=0;}
+reset();
+addEventListener('keydown',e=>{if(e.key==='r'||e.key==='R')reset();});
+let ac=null;try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
+addEventListener('pointerdown',()=>{if(ac&&ac.state==='suspended')ac.resume();});
+function whoosh(){if(!ac||ac.state!=='running')return;const n=ac.sampleRate*1.3,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+ const src=ac.createBufferSource();src.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(250,ac.currentTime);f.frequency.exponentialRampToValueAtTime(3000,ac.currentTime+1);
+ const g=ac.createGain();g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.16,ac.currentTime+.35);g.gain.linearRampToValueAtTime(0,ac.currentTime+1.2);
+ src.connect(f);f.connect(g);g.connect(ac.destination);src.start();}
+
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
+
+ // teks kode
+ let cur=0;if(t<CODE_END){for(let j=0;j<TIM.length;j++)if(TIM[j][0]<=t)cur=j;}else cur=LINES.length-1;
+ let curCount=0;
+ for(let j=0;j<LINES.length;j++){const c=j<cur?LINES[j].length:(j===cur?countOf(j,t):0);if(j===cur)curCount=c;
+  const h=hl(LINES[j].slice(0,c))+(j===cur&&t<CODE_END?'<span class="cur"></span>':'');
+  if(cache[j]!==h){cache[j]=h;lineEls[j].innerHTML='<span class="num">'+(j+1)+'</span>'+h;}
+  lineEls[j].classList.toggle('on',j===cur&&t<CODE_END);}
+ const codePhase=t<CODE_END;
+ hlEl.style.display=codePhase?'block':'none';hlEl.style.top=(TOP+cur*LH)+'px';
+ const px=GUT+curCount*CWC,py=TOP+cur*LH+LH/2+2;
+ pos.textContent='Ln '+(cur+1)+', Col '+(curCount+1)+'   UTF-8   TypeScript';
+
+ // popup intellisense
+ const showPop=codePhase&&cur===POPUP_LINE&&curCount>=POPUP_AT&&curCount<=POPUP_AT+2;
+ pop.style.opacity=showPop?1:0;pop.style.left=(GUT+POPUP_AT*CWC)+'px';pop.style.top=(TOP+(POPUP_LINE+1)*LH+4)+'px';
+
+ //  terminal
+ let tc=clamp((t-TYPE_AT)/TYPE_DUR,0,1);tc=t<TYPE_AT?0:Math.floor(tc*CMD.length);if(t>=TYPE_AT+TYPE_DUR)tc=CMD.length;
+ const termCur=t>=CODE_END&&t<ERR_AT?'<span class="cur"></span>':'';
+ tl0.innerHTML='<span class="s">$</span> <span class="f">'+esc(CMD.slice(0,tc))+'</span>'+termCur;
+ if(t>=ERR_AT&&out1.style.display==='none'){out1.style.display=out2.style.display='block';out1.classList.add('flash');}
+ const tx=60+(2+tc)*CWT,ty=1490+36;
+
+ // target kamera
+ let T;
+ const dipping=STANZA_STARTS.some(a=>t>=a&&t<a+.35);
+ if(t>=PULL_AT){T={s:.88,cx:540,cy:960,fx:540,fy:960,r:0,rx:0,ry:0,k:4};}
+ else if(t>=CODE_END){T={s:1.5,cx:clamp(tx,360,720),cy:1570,fx:540,fy:1340,r:-1,rx:-1.2,ry:1,k:5};}
+ else if(dipping){T={s:1,cx:540,cy:960,fx:540,fy:960,r:0,rx:0,ry:0,k:10};}
+ else{let pu=0,pr=0;CUTS.forEach((c,i)=>{if(t>=c){const e=Math.exp(-(t-c)*5);pu+=e;pr+=(i%2?1:-1)*e;}});const s=ZOOM[cur%ZOOM.length]+.12*Math.min(pu,1.2),fx=540,fy=800;T={s,cx:clamp(px,fx/s,1080-(1080-fx)/s),cy:clamp(py,fy/s,1920-(1920-fy)/s),fx,fy,
+  r:(cur%2?1:-1)*(1+(cur%3)*.5)+1.1*pr,rx:1.2*Math.sin(cur*1.3),ry:1.6*Math.sin(cur*.9+1),k:8};}
+ const a=1-Math.exp(-dt*T.k);
+ for(const q of ['s','cx','cy','fx','fy','r','rx','ry'])S[q]+=(T[q]-S[q])*a;
+
+ // 
+ const sx=(Math.sin(t*61)+Math.sin(t*37+1))*.5,sy=(Math.sin(t*53+2)+Math.sin(t*29))*.5;
+ cam.style.transform='perspective(2400px) rotateX('+S.rx+'deg) rotateY('+S.ry+'deg)';
+ world.style.transform='translate('+(S.fx+sx)+'px,'+(S.fy+sy)+'px) rotate('+S.r+'deg) scale('+S.s+') translate('+(-S.cx)+'px,'+(-S.cy)+'px)';
+
+ // 
+ const bx=codePhase?px:tx,by=codePhase?py:ty;
+ bloom.style.left=bx+'px';bloom.style.top=by+'px';
+ bloom.style.opacity=(t>=ERR_AT?0:.75+.25*Math.sin(t*9)).toFixed(3);
+ bloom.style.transition='opacity .4s';
+
+ if(t>=PULL_AT&&!whooshed){whooshed=true;whoosh();}
+ fade.style.opacity=clamp((t-FADE_AT)/(END-FADE_AT),0,1);
+ requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+</script></body></html>
